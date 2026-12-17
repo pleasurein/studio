@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<script>window.PLEASUREIN_DEMO = {"buy":"https://lynk.id/USERNAME-KAMU"};</script>
+<script>window.PLEASUREIN_DEMO = {"buy":"https://lynk.id/rafikaulia"};</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -548,7 +548,7 @@ function load(done) {
     }).withFailureHandler(e => { setSync('Gagal memuat', 'err'); if (/DRIVE_PENUH/.test(String(e && e.message))) return drivePenuh(); if (/IZIN_KURANG/.test(String(e && e.message))) return izinKurang(); $('app').innerHTML = `<p class="empty">Data belum bisa dimuat: ${esc(e && e.message)}. Coba muat ulang.</p>`; }).getAll(TAB);
     return;
   }
-  let saved = null; try { saved = JSON.parse(localStorage.getItem(LS)); } catch (e) {}
+  let saved = null; if (!DEMO) { try { saved = JSON.parse(localStorage.getItem(LS)); } catch (e) {} }
   S = saved || demo();
   const f = fresh(); Object.keys(f).forEach(k => { if (!S[k]) S[k] = f[k]; }); S.settings = {...SET0, ...S.settings}; S.master = {...MASTER0, ...S.master}; S.photos = S.photos || [];
   setSync(DEMO ? 'Demo' : 'Pratinjau'); done && done();
@@ -863,7 +863,7 @@ function sampleImg(c1, c2, label, seed) {
     return c.toDataURL('image/jpeg', .72);
   } catch (e) { return ''; }
 }
-function saveLocal() { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) { if (!GAS && !saveLocal.w) { saveLocal.w = 1; toast('Penyimpanan browser penuh. Di pratinjau, foto baru tidak tersimpan permanen.'); } } }
+function saveLocal() { if (DEMO) return; try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) { if (!GAS && !saveLocal.w) { saveLocal.w = 1; toast('Penyimpanan browser penuh. Di pratinjau, foto baru tidak tersimpan permanen.'); } } }
 function savePhotoRec(r, withImg) {
   saveLocal(); if (!GAS) return;
   setSync('Menyimpan foto…', 'busy');
