@@ -24,23 +24,24 @@ small{display:block;margin-top:22px;color:#aebfd8;font-size:12.5px;line-height:1
 <div class="in">
 <img src="icon-512.png" alt="Logo Pleasure.in">
 <h1>Pleasure.in Money Tracker</h1>
-<p id="msg">Membuka aplikasi…</p>
+<p id="msg">Memuat…</p>
 <a class="btn" id="go" href="#">Buka aplikasi</a>
-<small>Belum ada di layar utama? iPhone: Bagikan → Tambah ke Layar Utama. Android: ⋮ → Tambahkan ke layar utama.</small>
+<small>Ikon di layar utama akan memakai logo Pleasure.in.</small>
 </div>
 <script>
 // GANTI dengan link web app /exec kamu
 var APP_URL = 'https://script.google.com/macros/s/AKfycbxl6VNYlfh1EpQZm8wECDyhIO8Gqko-AZZmo59GPPvWgzYzdh0Ks3nO1Ss6CdPahjkeAg/exec';
 var go = document.getElementById('go');
 go.href = APP_URL;
-var standalone = window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
-// Dibuka dari ikon layar utama (atau link biasa): langsung pindah ke aplikasi.
-// Tambahkan #pasang di akhir link untuk menahan halaman ini, supaya sempat disimpan ke layar utama.
-if (location.hash !== '#pasang' && APP_URL.indexOf('http') === 0) {
-  setTimeout(function () { location.replace(APP_URL); }, standalone ? 0 : 400);
+var fromIcon = /[?&]buka=1\b/.test(location.search);
+if (fromIcon && APP_URL.indexOf('http') === 0) {
+  // Dibuka dari ikon di layar utama: langsung masuk ke aplikasi.
+  location.replace(APP_URL);
 } else {
-  if (location.hash === '#pasang' && history.replaceState) history.replaceState(null, '', location.pathname + location.search);
-  document.getElementById('msg').textContent = 'Simpan halaman ini ke layar utama HP, lalu buka dari ikonnya.';
+  // Dibuka dari link biasa: halaman ini diam dulu supaya bisa disimpan ke layar utama.
+  // Alamatnya diberi ?buka=1, jadi ikon yang tersimpan nanti langsung membuka aplikasi.
+  if (history.replaceState) history.replaceState(null, '', location.pathname + '?buka=1');
+  document.getElementById('msg').innerHTML = 'Simpan dulu ke layar utama HP:<br><b>iPhone</b>: Bagikan → Tambah ke Layar Utama<br><b>Android</b>: ⋮ → Tambahkan ke layar utama<br><br>Setelah itu buka dari ikonnya, atau ketuk tombol di bawah.';
 }
 </script>
 </body>

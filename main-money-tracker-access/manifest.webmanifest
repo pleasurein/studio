@@ -1,1 +1,1 @@
-{"name":"Pleasure.in Money Tracker","short_name":"Money Tracker","start_url":"./","display":"browser","background_color":"#1B4C87","theme_color":"#1B4C87","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"}]}
+{"name":"Pleasure.in Money Tracker","short_name":"Money Tracker","start_url":"./?buka=1","display":"browser","background_color":"#1B4C87","theme_color":"#1B4C87","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"}]}
